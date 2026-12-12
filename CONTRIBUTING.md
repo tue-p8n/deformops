@@ -362,7 +362,7 @@ and the CUDA versions across three.
   and its overrides in `model_patches.py`, both re-exported lazily,
   so `import deformops` imports no torch.
   `tests/deformops/models/test_export.py` holds the compile and export recipes.
-  Extras: `[mask2former]` (transformers, plus torchmatch on Python 3.13),
+  Extras: `[mask2former]` (transformers and torchmatch),
   `[deformable-detr]` (transformers and timm) and `[mmcv]` (mmcv-lite).
 - **Style:** type annotations throughout
   (`TYPE_CHECKING`, `Final`, `Literal`, `override`);

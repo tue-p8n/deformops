@@ -77,7 +77,7 @@ A host compiler newer than PyTorch's range for the CUDA toolkit fails torch's ve
 | `deformops[cpu]`, `deformops[cu126]`, `deformops[cu128]`, `deformops[cu129]`, `deformops[cu130]`, `deformops[cu132]`, `deformops[cu134]` | In a uv-synced checkout, routes `torch` to the CPU or matching CUDA wheel index (`cu130` and `cu132` need torch 2.12 or newer; `cu134` needs torch 2.15 or newer). |
 | `deformops[triton]`          | Installs the Triton compiler for a CPU torch.                                 |
 | `deformops[jit]`             | Installs `ninja`, so torch can compile a kernel locally.                      |
-| `deformops[mask2former]`     | Installs `transformers`, and `torchmatch` on Python 3.13, for the pre-made Mask2Former graph. |
+| `deformops[mask2former]`     | Installs `transformers` and `torchmatch` for the pre-made Mask2Former graph.  |
 | `deformops[deformable-detr]` | Installs `transformers` and `timm` for the pre-made Deformable DETR graph.    |
 | `deformops[mmcv]`            | Installs `mmcv-lite` for the mmcv integration.                                |
 
@@ -357,9 +357,6 @@ Architecture, weights and post-processing are upstream.
 pip install "deformops[mask2former]"      # transformers + torchmatch
 pip install "deformops[deformable-detr]"  # transformers + timm
 ```
-
-Mask2Former needs Python 3.13 and torch 2.11 or newer, through `torchmatch`,
-which publishes no Python 3.12 wheel.
 
 The patched graphs compile and export on every backend;
 see [Compile and export](#compile-and-export).

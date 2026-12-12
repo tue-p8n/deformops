@@ -110,10 +110,9 @@ jit = ["ninja>=1.11"]
 # so `transformers` is opt-in: `pip install deformops[mask2former]`. The base
 # install imports nothing from it. `torchmatch` supplies the loss's Hungarian
 # assignment; this package overrides the upstream scipy-backed matcher, so
-# scipy is not needed. torchmatch publishes no Python 3.12 wheel, so the extra
-# installs it on Python 3.13 only.
+# scipy is not needed.
 mask2former = [
-  "torchmatch>=1.0.4; python_version >= '3.13'",
+  "torchmatch>=2.0.0",
   "transformers>=4.40.0",
 ]
 # Deformable DETR is the plain Hugging Face graph; only its deformable
@@ -147,7 +146,7 @@ dev = [
   # shared dev environment.
   "mmcv-lite>=1.7",
   "timm>=0.9",
-  "torchmatch>=1.0.4; python_version >= '3.13'",
+  "torchmatch>=2.0.0",
   # Parity reference for classic deformable convolution. Part of the project
   # environment so the comparison shares its cuDNN and NVIDIA libraries; a
   # separately installed torchvision brings a second CUDA stack.
