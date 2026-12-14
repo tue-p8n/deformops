@@ -549,7 +549,7 @@ _SUBTESTS = (
 )
 
 # The Triton backward ops have no autograd of their own, so the AOT subtests, which
-# differentiate through them, hit custom_op's raising fallback; see docs/export.md.
+# differentiate through them, hit custom_op's raising fallback; see design/export.md.
 _NO_AUTOGRAD_FORMULA_REASON = (
     "these are Triton-namespace raw *_backward helper custom_ops, never "
     "given their own register_autograd because they are only meant to be "

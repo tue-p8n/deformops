@@ -3,7 +3,7 @@
 Dispatch runs it wherever the Triton kernel cannot, so it must trace under
 ``torch.compile``: no ``.item()``, no ``.any()``, no branch on a tensor value.
 Kernel-point order, offset layout, boundaries and offset groups follow
-torchvision; see ``docs/conventions.md``.
+torchvision; see ``design/conventions.md``.
 """
 
 from __future__ import annotations

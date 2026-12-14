@@ -3,7 +3,7 @@ r"""Query-tiled sampling kernels for multi-scale deformable attention.
 
 The forward takes a block of queries per program; the backward writes the value
 gradient through relaxed atomics. Its two launches differ in the accumulator
-dtype; see ``docs/kernels.md`` and ``docs/precision.md``.
+dtype; see ``design/kernels.md`` and ``design/precision.md``.
 """
 
 from __future__ import annotations
@@ -493,7 +493,7 @@ def float32_backward_launch(
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """:func:`atomic_backward_launch` with a float32 value-gradient buffer.
 
-    Avoids the 16-bit atomic add below SM 9.0; see ``docs/precision.md``.
+    Avoids the 16-bit atomic add below SM 9.0; see ``design/precision.md``.
     """
     B, S, H, D = value.shape
     _, Q, _, L, P, _ = sampling_locations.shape

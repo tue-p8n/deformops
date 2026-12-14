@@ -41,7 +41,7 @@ struct is_16bit<c10::BFloat16> {
 
 // The 16-bit overloads are always declared so nvcc's host pass resolves them. Below
 // the minimum architecture the body is empty, and
-// ``_msda_bridge.require_native_atomic`` refuses such launches. See docs/precision.md.
+// ``_msda_bridge.require_native_atomic`` refuses such launches. See design/precision.md.
 template <typename scalar_t>
 __device__ inline void atomicAdd_scalar(scalar_t *address, scalar_t val) {
     atomicAdd(address, val);

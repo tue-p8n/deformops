@@ -4,7 +4,7 @@ Constructor checks validate module integers and always run. Call checks validate
 operands, because the kernels index ``value`` from the level table without
 re-deriving it. Structural checks read metadata only and run on every call; value
 checks synchronize, so they run only under ``DEFORMOPS_VALIDATE``. See
-``docs/conventions.md``.
+``design/conventions.md``.
 """
 
 from __future__ import annotations
@@ -370,7 +370,7 @@ def check_msda_call(
     _integral("spatial_shapes", spatial_shapes)
     _integral("level_start_index", level_start_index)
     # The compiled kernels read the weights at the value's width, so a mismatch
-    # misreads memory. Locations may differ under autocast; see docs/precision.md.
+    # misreads memory. Locations may differ under autocast; see design/precision.md.
     _same_float_dtype(
         [
             ("value", value),

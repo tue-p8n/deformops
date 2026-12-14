@@ -1,7 +1,7 @@
 """The backward shared-memory reduction, against the reference on the linear path.
 
 ``D = 128`` gives more lanes per head than one warp holds, so the kernel takes
-the shared path; see ``docs/kernels.md``.
+the shared path; see ``design/kernels.md``.
 """
 
 import pytest

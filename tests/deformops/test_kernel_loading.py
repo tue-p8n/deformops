@@ -1,7 +1,7 @@
 """Where a CUDA kernel library comes from, and the public call that loads one.
 
 Resolution order and the download and compile switches are described in
-``docs/kernel-loading.md``. Every source is stubbed; nothing touches the network,
+``design/kernel-loading.md``. Every source is stubbed; nothing touches the network,
 a compiler or the CUDA toolkit.
 """
 

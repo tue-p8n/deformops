@@ -1,7 +1,7 @@
 r"""MSDA with Morton query ordering.
 
 Host-side Z-order reordering around the production kernel; see
-``docs/kernels.md``.
+``design/kernels.md``.
 """
 
 from .._msda_bridge import reference

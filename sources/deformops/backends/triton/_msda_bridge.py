@@ -3,7 +3,7 @@ r"""Shared machinery behind every Triton multi-scale deformable attention module
 A configuration module states its operator prefix, backend name and launches;
 :func:`install_msda_family` registers the linear and softmax operators, their
 backwards, autograd and vmap rules. ``torch.func.grad`` over these operators
-raises; ``vmap`` then ordinary autograd works. See ``docs/export.md``.
+raises; ``vmap`` then ordinary autograd works. See ``design/export.md``.
 """
 
 from ...core.capabilities import require_triton

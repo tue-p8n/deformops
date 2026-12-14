@@ -1,7 +1,7 @@
 r"""Reference single-scale deformable sampling; the Triton kernel is tested against it.
 
 Pure PyTorch, traceable by ``torch.compile`` (no ``.item()``, ``.any()`` or
-tensor-valued branch), and not dispatchable. See ``docs/conventions.md``.
+tensor-valued branch), and not dispatchable. See ``design/conventions.md``.
 """
 
 from __future__ import annotations

@@ -198,6 +198,6 @@ would classify inference as training, even with `requires_grad=True` inputs.
 ## torchvision drop-ins
 
 `deformops.integrations.torchvision` keeps the argument names, order and NCHW layout of `torchvision.ops`
-(see the [README](../README.md#torchvision-drop-in)).
+(see the [torchvision drop-in](https://tue-p8n.github.io/deformops/guides/operators/torchvision)).
 Numerics need not match bit for bit,
 so a model trained with one may need retraining to reproduce with the other.

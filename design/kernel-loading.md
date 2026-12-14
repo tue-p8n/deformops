@@ -2,8 +2,8 @@
 
 How the CUDA backend obtains, builds, caches and verifies its kernel libraries.
 User-facing summary:
-[Kernel loading](../README.md#kernel-loading)
-and [Environment variables](../README.md#environment-variables).
+[Kernel loading](https://tue-p8n.github.io/deformops/guides/backends/kernel-loading)
+and [Environment variables](https://tue-p8n.github.io/deformops/reference/environment-variables).
 
 ## Where a library comes from
 

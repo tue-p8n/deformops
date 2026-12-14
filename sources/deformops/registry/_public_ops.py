@@ -2,7 +2,7 @@ r"""Public ``deformops::`` operators whose one kernel selects a backend.
 
 Each registers a ``CompositeImplicitAutograd`` kernel that runs the registry and
 calls a backend-private operator. That operator has the autograd, fake and device
-kernels. Imports only torch; see ``docs/export.md``.
+kernels. Imports only torch; see ``design/export.md``.
 """
 
 from __future__ import annotations

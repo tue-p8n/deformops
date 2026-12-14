@@ -124,7 +124,7 @@ class Registry[OpCallable: Callable[..., Any]]:
 
     An explicit ``backend=`` runs that backend or raises. ``backend=None`` runs
     the first policy candidate that is registered, supports the call and has
-    its kernel, memoized per context; see ``docs/dispatch.md``.
+    its kernel, memoized per context; see ``design/dispatch.md``.
     """
 
     def __init__(
@@ -264,7 +264,7 @@ class Registry[OpCallable: Callable[..., Any]]:
         can run on this host. Load before running an exported or compiled
         program that calls the backend's operators. ``download`` and
         ``compile`` apply to the first load only; see
-        ``docs/kernel-loading.md``.
+        ``design/kernel-loading.md``.
 
         Parameters
         ----------

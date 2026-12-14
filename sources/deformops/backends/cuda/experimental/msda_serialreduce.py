@@ -1,6 +1,6 @@
 r"""MSDA: fp32 accumulation, serial softmax reduction.
 
-See ``docs/kernels.md`` for the traits.
+See ``design/kernels.md`` for the traits.
 """
 
 from .._msda_bridge import install_msda_family, reference

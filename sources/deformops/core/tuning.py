@@ -3,7 +3,7 @@
 Picks ``(channels_per_thread, threads_per_block)`` from the shapes, so the kernels
 need no runtime autotuning. The block caps are targets a shape may exceed
 (``G = 8``, ``D = 128`` gives 512 in the backward), and the kernels' launch bounds
-are sized for that. See ``docs/kernels.md``.
+are sized for that. See ``design/kernels.md``.
 """
 
 import functools

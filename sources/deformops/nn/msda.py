@@ -59,7 +59,7 @@ class MultiScaleDeformAttn2d(nn.Module):
     chunk_step
         Batch chunk size, read only by the CUDA backend and passed only to a
         pinned backend; with ``backend=None`` the CUDA kernel uses its default
-        of 64. See ``docs/conventions.md``.
+        of 128. See ``design/conventions.md``.
 
     Raises
     ------

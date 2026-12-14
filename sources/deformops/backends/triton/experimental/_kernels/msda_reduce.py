@@ -3,7 +3,7 @@ r"""Reduce-by-key backward kernels for multi-scale deformable attention.
 
 Same gradient as the query-tiled backward, with colliding addresses combined
 before the atomics: block- or warp-scoped deduplication, or sort plus segment
-scan. All are slower than the scattered atomics; see ``docs/kernels.md``.
+scan. All are slower than the scattered atomics; see ``design/kernels.md``.
 """
 
 from __future__ import annotations

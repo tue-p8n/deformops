@@ -328,7 +328,7 @@ def test_triton_half_precision_location_gradient_matches_cuda(dtype, fp32acc):
     """Half-precision locations map to pixels in float32 on every backend.
 
     Mapping at half precision moves samples near a cell boundary into the next cell.
-    CUDA widens first, so it is the reference; see ``docs/precision.md``.
+    CUDA widens first, so it is the reference; see ``design/precision.md``.
     """
     pytest.importorskip("triton")
     generator = torch.Generator(device="cuda").manual_seed(0)

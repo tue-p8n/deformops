@@ -2,7 +2,7 @@
 
 Gradients must be finite and match the reference: an unwritten out-of-bounds tile
 slot, or a softmax seeded at ``-inf``, produces NaN. The softmax spans all ``L * K``
-points of a query head. See ``docs/kernels.md``.
+points of a query head. See ``design/kernels.md``.
 """
 
 import pytest

@@ -2,7 +2,7 @@ r"""The vmap rule every deformops operator shares: fold the vmap axis into the b
 
 A vmapped call becomes one call over ``size * B`` samples. Arguments that
 describe the batch (level tables, weight, bias) raise when batched. Imports
-only torch; see ``docs/export.md``.
+only torch; see ``design/export.md``.
 """
 
 from __future__ import annotations

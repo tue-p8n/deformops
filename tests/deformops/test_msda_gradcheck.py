@@ -3,7 +3,7 @@
 Eager and CUDA run in float64 with the tight tolerance. Triton has no float64 kernel,
 so it runs in float32 with a relaxed tolerance that allows nondeterminism. Reference
 points are in ``[0.25, 0.75]``, away from the edge discontinuity; see
-``docs/testing.md``.
+``design/testing.md``.
 """
 
 import importlib

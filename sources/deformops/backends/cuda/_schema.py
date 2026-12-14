@@ -3,7 +3,7 @@ r"""Operator schemas for the multi-scale deformable attention CUDA kernels.
 Defined in Python so op handles and autograd exist before any ``.so`` loads;
 each ``.cu`` registers its implementation against them, so
 :func:`define_schemas` runs first. Not imported by ``deformops.backends.cuda``,
-which keeps ``import deformops`` torch-free. See ``docs/export.md``.
+which keeps ``import deformops`` torch-free. See ``design/export.md``.
 """
 
 from __future__ import annotations

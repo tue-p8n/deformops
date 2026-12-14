@@ -2,7 +2,7 @@
 
 How operators register with `torch.library`
 to serve `torch.compile`, `torch.export` and AOTInductor.
-User recipes are in [Compile and export](../README.md#compile-and-export).
+User recipes are in [Compile and export](https://tue-p8n.github.io/deformops/guides/backends/compile-and-export).
 
 ## Public and private operators
 

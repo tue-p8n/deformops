@@ -1,6 +1,6 @@
 """The provided models compile and export on every backend and with ``backend=None``.
 
-Each recipe is compared with the uncompiled model; see ``docs/export.md``.
+Each recipe is compared with the uncompiled model; see ``design/export.md``.
 """
 
 from __future__ import annotations

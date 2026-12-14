@@ -1,26 +1,42 @@
-name: Publish package index (Pages)
+name: Docs and package index (Pages)
 
-# Owns the single GitHub Pages deployment. Builds, once per supported CUDA
-# version:
+# Owns the single GitHub Pages deployment: the Docyard documentation site and,
+# served from the same origin, the package index.
 #   * stable-ABI operator libraries (.so)         -> ops/<pkgver>/<cuXXX>/
 #   * per-CUDA wheels that bundle those kernels    -> whl/<cuXXX>/ (PEP 503)
-# and deploys both (plus a landing page) in a single Pages publish. Because the
-# kernels use the Torch Stable ABI, one build per CUDA version works across
-# every Python/PyTorch version, so the matrix is CUDA-only.
+# Because the kernels use the Torch Stable ABI, one build per CUDA version works
+# across every Python/PyTorch version, so the matrix is CUDA-only.
 #
-# Pages allows only one deployment per site, so ops + wheels must be
-# assembled and deployed by this single workflow. PyPI publishing of the
-# generic wheel/sdist lives separately in release.yml.
+# Pages allows only one deployment per site, and each deployment replaces the
+# whole site. Every run therefore carries the live operator libraries over,
+# adds what this run built, and builds the docs with them as the site's static
+# assets. The wheels are release assets; Docyard writes their PEP 503 index at
+# whl/<cuXXX>/ from the releases. PyPI publishing of the generic wheel/sdist lives in release.yml.
 #
-# Manual only: each per-CUDA build compiles the kernels for every supported
-# GPU architecture, about an hour per CUDA version without a warm binary
-# cache. Run via workflow_dispatch when a release needs fresh kernels.
+# A push that touches the docs or the sources redeploys the docs and keeps the
+# live index. The per-CUDA builds compile the kernels for every supported GPU
+# architecture, about an hour per CUDA version without a warm binary cache, so
+# they run only when a manual dispatch sets build_index.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - assets/**
+      - docyard.toml
+      - sources/**
+      - .github/workflows/pages.yml
+      - .github/scripts/*.py
   workflow_dispatch:
+    inputs:
+      build_index:
+        description: Build the per-CUDA operator libraries and wheels and add them to the index.
+        type: boolean
+        default: false
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 
 permissions:
@@ -29,6 +45,7 @@ permissions:
 jobs:
   build-ops:
     name: Build ops (${{ matrix.cuda }})
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_index }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -92,6 +109,7 @@ jobs:
   build-wheels:
     name: Build wheel (${{ matrix.cuda }})
     needs: [build-ops]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_index }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -136,8 +154,9 @@ jobs:
           if-no-files-found: error
 
   publish-pages:
-    name: Assemble + deploy Pages index
+    name: Build docs + deploy Pages
     needs: [build-ops, build-wheels]
+    if: ${{ !cancelled() && needs.build-ops.result != 'failure' && needs.build-wheels.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -146,38 +165,86 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SITE_URL: https://tue-p8n.github.io/deformops
+      INDEX_BUILT: ${{ needs.build-ops.result == 'success' }}
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      # Merge every ops-* artifact into public/ (they carry the ops/ prefix).
+      - name: Check out the design
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: tue-p8n/brand
+          ref: v1.0.0
+          path: .brand
+
+      # Start from the published operator libraries so a docs-only deploy
+      # keeps them.
+      - name: Carry over the live operator libraries
+        run: python3 .github/scripts/fetch_live_ops.py assets "$SITE_URL"
+
+      # Merge every ops-* artifact into assets/ops (the artifacts are rooted at
+      # the ops/ directory).
       - name: Download ops artifacts
+        if: ${{ env.INDEX_BUILT == 'true' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: ops-*
-          path: public
+          path: assets/ops
           merge-multiple: true
 
-      # Keep wheel artifacts separate (whl-<cuXXX>/) so the assembler can map
-      # each wheel to its CUDA index.
+      - name: Aggregate the operator library manifests
+        run: python3 .github/scripts/build_ops_index.py assets
+
       - name: Download wheel artifacts
+        if: ${{ env.INDEX_BUILT == 'true' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: whl-*
           path: wheel-staging
 
-      - name: Attach wheels to GitHub release
+      # The release holds the wheels; the site's index links to its assets.
+      - name: Attach wheels to the GitHub release
+        if: ${{ env.INDEX_BUILT == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag="v$(cat VERSION)"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" wheel-staging/*/*.whl --clobber
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error::No release $tag. Create it before building the index; the wheel index links to its assets."
+            exit 1
           fi
+          gh release upload "$tag" wheel-staging/*/*.whl --clobber
 
-      - name: Assemble ops + PEP 503 wheel index
-        run: python3 .github/scripts/build_pages_index.py public wheel-staging
+      - name: Write the wheel index configuration
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/write_python_index.py docyard.toml "$GITHUB_REPOSITORY"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the API extraction dependency
+        run: pip install griffe
+
+      - name: Build the docs site
+        env:
+          NUXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+          GITHUB_SHA: ${{ github.sha }}
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: bunx docyard@1.0.3 build
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
@@ -185,7 +252,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: public
+          path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment

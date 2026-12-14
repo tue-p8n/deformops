@@ -2,7 +2,7 @@
 r"""Autotuned query-tiled sampling kernels, oriented at Hopper.
 
 :mod:`.msda_query_tiled_cached` with an autotuned query block and evict-last
-hints on value loads; see ``docs/kernels.md``.
+hints on value loads; see ``design/kernels.md``.
 """
 
 from __future__ import annotations
@@ -551,7 +551,7 @@ def atomic_backward_launch(
 # Float32 value-gradient accumulator
 # ---------------------------------------------------------------------------
 
-# The same kernels with grad_value in float32; see ``docs/precision.md``.
+# The same kernels with grad_value in float32; see ``design/precision.md``.
 
 
 def float32_backward_launch(

@@ -1,5 +1,5 @@
 // Forward pass of the split-layout MSDA kernel, shared by every configuration.
-// See docs/kernels.md.
+// See design/kernels.md.
 #pragma once
 
 #include "msda_args.cuh"

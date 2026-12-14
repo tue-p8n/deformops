@@ -5,7 +5,7 @@ Import through this package, the public surface::
     from deformops.registry import Backend, msda, attn, conv
 
 ``Backend`` has no member for the reference implementations; see
-``docs/dispatch.md``.
+``design/dispatch.md``.
 """
 
 from __future__ import annotations

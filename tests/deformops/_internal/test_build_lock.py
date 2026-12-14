@@ -1,6 +1,6 @@
 """The JIT build lock: a kernel ``flock`` instead of torch's stale lock file.
 
-See ``docs/kernel-loading.md``.
+See ``design/kernel-loading.md``.
 """
 
 import threading

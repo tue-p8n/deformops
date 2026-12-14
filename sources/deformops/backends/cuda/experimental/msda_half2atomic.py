@@ -1,6 +1,6 @@
 r"""MSDA: native dtype with packed half2 atomics, warp-shuffle softmax reduction.
 
-See ``docs/kernels.md`` for the traits.
+See ``design/kernels.md`` for the traits.
 """
 
 from .._msda_bridge import install_msda_family, reference

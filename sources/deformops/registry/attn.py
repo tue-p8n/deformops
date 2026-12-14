@@ -310,7 +310,7 @@ def _attn_call(  # noqa: PLR0913
         Channels-last ``(B, H_out, W_out, C)``, ``C`` at least ``groups * K * 3``
         (extra channels ignored), holding ``(dx, dy, weight)`` per point as
         ``(groups, K, 3)``. Offsets are in input pixels; point order is in
-        ``docs/conventions.md``.
+        ``design/conventions.md``.
     kernel_size, stride, padding, dilation
         The sampling geometry, each an ``int`` or an ``(h, w)`` pair.
     groups

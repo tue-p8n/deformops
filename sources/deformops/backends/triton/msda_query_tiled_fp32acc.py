@@ -1,7 +1,7 @@
 r"""MSDA: query-tiled sampling, value gradient accumulated in float32.
 
 The production pick for reduced-precision training below SM 9.0, at twice the
-memory of the value-gradient buffer; see ``docs/precision.md``. Registry backend
+memory of the value-gradient buffer; see ``design/precision.md``. Registry backend
 name: ``triton_query_tiled_fp32acc``.
 """
 

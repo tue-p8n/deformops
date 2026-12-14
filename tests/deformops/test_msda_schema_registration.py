@@ -1,7 +1,7 @@
 r"""Operator handles exist from the Python schemas before any library loads.
 
 Checks run in a fresh subprocess, since the suite may already have loaded one.
-See ``docs/kernel-loading.md``.
+See ``design/kernel-loading.md``.
 """
 
 from __future__ import annotations

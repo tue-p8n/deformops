@@ -3,14 +3,15 @@
 This file describes the project's layout, conventions, commands and CI.
 Where it disagrees with the code, the code wins,
 and the fix belongs in this file.
-Design rationale lives in `docs/`:
-[operator conventions](docs/conventions.md),
-[numerical precision](docs/precision.md),
-[backend dispatch](docs/dispatch.md),
-[kernel loading and builds](docs/kernel-loading.md),
-[operator registration and export](docs/export.md),
-[kernel design](docs/kernels.md)
-and [test design](docs/testing.md).
+The user documentation is a Docyard site built from `docs/`.
+Design rationale lives in `design/`:
+[operator conventions](design/conventions.md),
+[numerical precision](design/precision.md),
+[backend dispatch](design/dispatch.md),
+[kernel loading and builds](design/kernel-loading.md),
+[operator registration and export](design/export.md),
+[kernel design](design/kernels.md)
+and [test design](design/testing.md).
 
 ## Project overview
 
@@ -311,7 +312,7 @@ and the CUDA versions across three.
   `tests/deformops/test_attn_eager.py` and `tests/deformops/test_conv_eager.py`
   check for breaks with `torch._dynamo.explain`,
   since `torch.compile(fn)` does not report one.
-  See [operator conventions](docs/conventions.md).
+  See [operator conventions](design/conventions.md).
 - **Backends register into the registry.**
   `registry/_dispatch.py` holds the `Backend` StrEnum (`CUDA`, `TRITON`, `EAGER`) and the generic `Registry`;
   each operator module holds its `Context`, `Backend` protocol and `Registry` instance.
@@ -320,7 +321,7 @@ and the CUDA versions across three.
   and otherwise records why with `mark_unavailable`.
   The registry rejects raw strings:
   pass a `Backend` member or a concrete backend object.
-  See [backend dispatch](docs/dispatch.md) for the selection rules and errors.
+  See [backend dispatch](design/dispatch.md) for the selection rules and errors.
 - **Public operators select a kernel.**
   `deformops::msda` and its siblings register one `CompositeImplicitAutograd` kernel
   through `registry/_public_ops.py::define_public_op`.
@@ -330,14 +331,14 @@ and the CUDA versions across three.
   A public kernel's context must hash under fake tensors and dynamic shapes.
   Read the extents that decide support as `int`,
   and keep batch, query and spatial sizes out of the memo key.
-  See [operator registration and export](docs/export.md).
+  See [operator registration and export](design/export.md).
 - **The functional MSDA default method is linear**,
   set only in `core/runtime.py::resolve_method`.
   `MultiScaleDeformAttn2d` asks for softmax explicitly.
 - **The MSDA selection policy never runs eager on a GPU, except for float64.**
   `registry/msda.py::select_backend` is a pure function of the `MSDAContext`,
   so `tests/deformops/test_registry_policy.py` tests it without a GPU.
-  See [numerical precision](docs/precision.md) for the float32 accumulator below SM 9.0.
+  See [numerical precision](design/precision.md) for the float32 accumulator below SM 9.0.
 - **Kernel configurations share bridges.**
   The CUDA backend and the five experimental CUDA configurations
   include `backends/cuda/include/msda_boxed.cuh`
@@ -347,7 +348,7 @@ and the CUDA versions across three.
   and states only its operator prefix, backend name and two launches.
   Call an operator through `torch.ops.<namespace>.<name>`,
   which Dynamo traces, not through the registered function object.
-  See [kernel design](docs/kernels.md).
+  See [kernel design](design/kernels.md).
 - **Operand validation** lives in `core/sanitize.py`,
   which all three functional entry points call before dispatch.
   Checks that read the level table back to the host run only with `DEFORMOPS_VALIDATE`.
@@ -380,7 +381,7 @@ and the CUDA versions across three.
   or a compile (`DEFORMOPS_COMPILE`, off by default).
   Only `configs.EXT_PACKAGE` declares where libraries live,
   and `tests/deformops/_internal/test_ext_path.py` fails when the build systems disagree.
-  See [kernel loading and builds](docs/kernel-loading.md).
+  See [kernel loading and builds](design/kernel-loading.md).
 - Every CUDA extension compiles with `--use_fast_math`
   (`SHARED_CUDA_CFLAGS` in `core/configs.py`),
   so results can differ from strict IEEE evaluation in the last bits.
