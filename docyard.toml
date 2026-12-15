@@ -6,7 +6,7 @@ repo = "https://github.com/tue-p8n/deformops"
 content = "docs"
 assets = "assets"
 output = "dist"
-design = ".brand/DESIGN.md"
+design = ".brand/brand/DESIGN.md"
 favicon = "/favicon.svg"
 
 [[footer.columns]]
