@@ -57,15 +57,24 @@ jobs:
           persist-credentials: false
 
       # The wheels attach to this release and the index links to it, so a missing
-      # release fails the run before the hour-long builds, not after them.
-      - name: Check the release exists
+      # release fails the run before the hour-long builds, not after them. A
+      # published wheel is immutable and bundles the libraries that the ops tree
+      # serves for the same version, so a rebuild of that version and CUDA
+      # build would split the two; it needs a new version instead.
+      - name: Check the release and the version are new
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="v$(cat VERSION)"
+          version="$(cat VERSION)"
+          tag="v${version}"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             echo "::error::No release $tag. Create it before building the index; the wheel index links to its assets."
+            exit 1
+          fi
+          prefix="deformops-${version}+${{ matrix.cuda }}-"
+          if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fq "$prefix"; then
+            echo "::error::$tag already holds a ${{ matrix.cuda }} wheel. Published wheels and their libraries are immutable; bump VERSION to rebuild."
             exit 1
           fi
 
