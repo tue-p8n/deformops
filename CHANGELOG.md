@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.1.1
+
+_December 15, 2026_
+
+- Moved the documentation to a Docyard site with a generated API reference.
+- Published the prebuilt operator libraries at the path the downloader reads.
+  Libraries of earlier versions were not reachable at the default download URL.
+- Updated the references in the kernel sources to the relocated design notes.
+  No code changed.
+
 ## v3.1.0
 
 _November 9, 2026_
