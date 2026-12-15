@@ -1,7 +1,7 @@
 r"""Lazy binding: a configuration's library loads on its first call, not on import.
 
 Mechanism tests stub ``define_library`` with a counter; integration tests load the
-real library in a fresh subprocess. See ``docs/kernel-loading.md``.
+real library in a fresh subprocess. See ``design/kernel-loading.md``.
 """
 
 from __future__ import annotations

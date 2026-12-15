@@ -3,7 +3,7 @@ r"""Shared machinery behind every CUDA multi-scale deformable attention module.
 A configuration differs only in its operator prefix, backend name and whether
 its backward upcasts to fp32; :func:`install_msda_family` builds everything
 else. The hooks implement what ``register_op_pair`` in ``core.build`` expects.
-See ``docs/kernels.md``.
+See ``design/kernels.md``.
 """
 
 import typing

@@ -2,7 +2,7 @@ r"""Eager MSDA: one bilinear gather with tensor-only indexing, runnable on CPU.
 
 Uses no ``.item()``, so ``torch.compile`` traces it without a graph break. It
 materializes a ``[N, Q, M, L, P, D]`` intermediate; the GPU kernels avoid it.
-See ``docs/kernels.md``.
+See ``design/kernels.md``.
 """
 
 from typing import override

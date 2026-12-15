@@ -1,8 +1,8 @@
 """The Triton single-scale deformable sampling kernel, against the reference.
 
 Kernel-point order, the boundary convention and the gradient each have tests,
-since an error in any of them raises nothing; see ``docs/conventions.md`` and
-``docs/precision.md``.
+since an error in any of them raises nothing; see ``design/conventions.md`` and
+``design/precision.md``.
 """
 
 from __future__ import annotations

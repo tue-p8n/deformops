@@ -1,7 +1,7 @@
 // Multi-scale deformable attention, split layout:
 // native dtype with packed half2 atomics, serial softmax reduction.
 // The kernels are shared in include/msda_boxed.cuh; this unit picks the backward
-// traits and operator names. See docs/kernels.md.
+// traits and operator names. See design/kernels.md.
 
 #include "msda_boxed.cuh"
 

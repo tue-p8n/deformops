@@ -1,0 +1,39 @@
+[site]
+title = "DeformOps"
+description = "Deformable sampling operators for PyTorch: multi-scale deformable attention, deformable sampling and deformable convolution."
+url = "https://tue-p8n.github.io/deformops"
+repo = "https://github.com/tue-p8n/deformops"
+content = "docs"
+assets = "assets"
+output = "dist"
+design = ".brand/brand/DESIGN.md"
+favicon = "/favicon.svg"
+
+[[footer.columns]]
+title = "Documentation"
+links = [
+  { label = "Installation", to = "/get-started/installation" },
+  { label = "Guides", to = "/guides" },
+  { label = "Reference", to = "/reference" },
+  { label = "Docs", to = "/api" },
+]
+
+[[footer.columns]]
+title = "More"
+links = [
+  { label = "Citing", to = "/reference/citing" },
+  { label = "PyPI", to = "https://pypi.org/project/deformops/" },
+  { label = "Source", to = "https://github.com/tue-p8n/deformops" },
+]
+
+# The per-CUDA wheels are release assets. CI appends one [[python.packages]]
+# table per CUDA version (.github/scripts/write_python_index.py), so the site
+# serves a PEP 503 index at /whl/<cuXXX>/ that links to them.
+[python]
+index_path = "whl"
+
+[[api]]
+language = "python"
+name = "deformops"
+src = "sources/deformops"
+source_url = "https://github.com/tue-p8n/deformops/blob/{rev}/{path}#L{line}"

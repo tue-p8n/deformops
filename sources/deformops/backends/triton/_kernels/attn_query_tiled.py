@@ -3,7 +3,7 @@ r"""Output-pixel-tiled Triton kernels for single-scale deformable sampling.
 
 The multi-scale query-tiled kernel with one feature map and output pixels as
 queries. Its sampling coordinates come from the convolution geometry, whose grid
-order, center and boundary must match the reference; see ``docs/conventions.md``.
+order, center and boundary must match the reference; see ``design/conventions.md``.
 """
 
 from __future__ import annotations
@@ -598,7 +598,7 @@ def backward_launch(
     """Run the backward kernel and return ``(grad_value, grad_offset_mask)``.
 
     ``fp32acc`` accumulates the input gradient in float32; see
-    ``docs/precision.md``.
+    ``design/precision.md``.
     """
     (
         batch,

@@ -2,7 +2,7 @@ r"""Space-filling-curve query reordering for the CUDA MSDA configurations.
 
 Permutes the queries before the production kernel for cache locality and
 undoes the permutation on the output, so the result is unchanged. Host-side
-only; see ``docs/kernels.md``.
+only; see ``design/kernels.md``.
 """
 
 from collections.abc import Callable

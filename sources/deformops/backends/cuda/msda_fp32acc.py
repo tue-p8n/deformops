@@ -1,6 +1,6 @@
 r"""MSDA: fp32 accumulation, warp-shuffle softmax reduction.
 
-The configuration ``Backend.CUDA`` runs. See ``docs/kernels.md`` for the traits.
+The configuration ``Backend.CUDA`` runs. See ``design/kernels.md`` for the traits.
 """
 
 from ._msda_bridge import install_msda_family, reference

@@ -1,7 +1,7 @@
 """The public ``deformops::*`` operators, whose one kernel selects a backend.
 
 One section per operator appends :class:`PublicOpCase` entries to :data:`CASES`;
-the generic tests after them run every case. See ``docs/export.md``.
+the generic tests after them run every case. See ``design/export.md``.
 """
 
 from __future__ import annotations

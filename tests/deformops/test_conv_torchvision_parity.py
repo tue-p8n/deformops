@@ -2,7 +2,7 @@
 
 Covers the forward and every gradient across the arguments, and checks the reference
 so tests can use it without torchvision. Tests assert torchvision's conventions;
-see ``docs/conventions.md``.
+see ``design/conventions.md``.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ def _full_precision_matmul():
     """Compare like with like: disable the TF32 the suite conftest enables.
 
     torchvision's contraction runs through cuBLAS and this kernel runs in float32, so
-    TF32 would add its own rounding. See ``docs/precision.md``.
+    TF32 would add its own rounding. See ``design/precision.md``.
     """
     previous = torch.get_float32_matmul_precision()
     torch.set_float32_matmul_precision("highest")

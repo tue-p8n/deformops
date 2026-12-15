@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /whl/
+Disallow: /ops/
+
+Sitemap: https://tue-p8n.github.io/deformops/sitemap.xml

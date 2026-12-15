@@ -3,7 +3,7 @@ r"""Mask2Former full graph, loaded from the Hugging Face hub.
 :class:`~transformers.Mask2FormerForUniversalSegmentation` with the
 :mod:`~deformops.models.mask2former.model_patches` modules swapped in;
 architecture, weights and post-processing are untouched. The patches avoid what
-breaks ``torch.export``, so the graph exports; see ``docs/export.md``. Needs
+breaks ``torch.export``, so the graph exports; see ``design/export.md``. Needs
 ``deformops[mask2former]``.
 """
 

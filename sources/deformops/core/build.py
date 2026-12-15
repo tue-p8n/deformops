@@ -302,7 +302,7 @@ def serialized_build(build_dir: pathlib.Path | None) -> Generator[None]:
     build waiting forever. An ``flock`` is released when its holder exits, even on
     SIGKILL, so while it is held a leftover torch lock is safe to remove. Without a
     lock to take (``None``, no ``fcntl``, an unwritable directory) this does
-    nothing. See ``docs/kernel-loading.md``.
+    nothing. See ``design/kernel-loading.md``.
     """
     if build_dir is None or fcntl is None:
         yield
@@ -629,7 +629,7 @@ def _cache_owner_ok(cached: pathlib.Path) -> bool:
     A co-tenant could pre-create the predictable ``/tmp`` fallback and swap the
     ``.so`` between verification and ``dlopen``. Every directory from the file up to
     the trust boundary must be owned by this user and deny group and other write.
-    Always true without ``os.getuid``. See ``docs/kernel-loading.md``.
+    Always true without ``os.getuid``. See ``design/kernel-loading.md``.
     """
     getuid = getattr(os, "getuid", None)
     if getuid is None:

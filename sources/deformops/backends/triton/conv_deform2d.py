@@ -2,7 +2,7 @@ r"""Deformable convolution, v1 and v2: gather and contraction in one Triton pass
 
 One module, as the kernel specializations follow runtime state and requested
 gradients. Registered as a ``torch.library`` Triton operator on import; kernels
-in :mod:`._kernels.conv_deform2d`. See ``docs/kernels.md``.
+in :mod:`._kernels.conv_deform2d`. See ``design/kernels.md``.
 """
 
 from __future__ import annotations

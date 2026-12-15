@@ -2,7 +2,7 @@
 
 How a call chooses its backend, and how integrations patch models.
 The README summarizes this under
-[Backend selection](../README.md#backend-selection).
+[Backend selection](https://tue-p8n.github.io/deformops/guides/backends/selection).
 
 ## Registry layout
 

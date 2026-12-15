@@ -9,7 +9,7 @@ The operator torchvision calls ``deform_conv2d``:
 v1 fixes the modulation :math:`m_k` at one. The Triton kernel and the eager backend
 are tested against it. It traces under ``torch.compile`` and is not dispatchable. Kernel
 points are row-major and offsets ``(dy, dx)``, as in torchvision; see
-``docs/conventions.md``.
+``design/conventions.md``.
 """
 
 from __future__ import annotations

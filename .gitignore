@@ -41,3 +41,11 @@ compile_flags.txt
 
 # Editors
 .vscode/
+
+# Docs site
+/.brand
+/dist/
+/.docyard/
+/assets/ops/
+/assets/whl/
+/wheel-staging/

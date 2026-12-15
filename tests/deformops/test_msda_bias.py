@@ -2,7 +2,7 @@
 
 Reduced-precision error must be rounding noise, not an offset along the gradient:
 a non-zero ``cos(bias, gt)`` accumulates linearly over training. This exposes the
-SM 8.0 bfloat16 atomic discontinuity; see ``docs/precision.md``.
+SM 8.0 bfloat16 atomic discontinuity; see ``design/precision.md``.
 """
 
 from __future__ import annotations

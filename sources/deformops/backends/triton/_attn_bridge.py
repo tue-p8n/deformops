@@ -3,7 +3,7 @@ r"""Shared machinery behind the single-scale deformable attention modules.
 A configuration states where its input gradient accumulates;
 :func:`install_attn_family` registers the operator pair, fake kernels, autograd
 and vmap. Softmax runs before the operator, so autograd owns its Jacobian. See
-``docs/export.md``.
+``design/export.md``.
 """
 
 from __future__ import annotations

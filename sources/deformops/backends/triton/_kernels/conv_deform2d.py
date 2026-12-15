@@ -3,7 +3,7 @@
 
 Contracts the sampled values against the weight inside the kernel, so no
 ``(B, P, C_in, K)`` buffer exists. Accumulation is always float32. Conventions
-follow torchvision; see ``docs/kernels.md`` and ``docs/conventions.md``.
+follow torchvision; see ``design/kernels.md`` and ``design/conventions.md``.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ __all__ = [
 
 
 def _allow_tf32() -> bool:
-    """Whether the contraction may use TF32: never, see ``docs/precision.md``."""
+    """Whether the contraction may use TF32: never, see ``design/precision.md``."""
     return False
 
 
@@ -37,7 +37,7 @@ def _configs(
     """Candidate launch shapes; Triton drops those a device cannot build.
 
     Few candidates, since autotuning recompiles the space per key. See
-    ``docs/kernels.md``.
+    ``design/kernels.md``.
     """
     return [
         triton.Config(
@@ -465,7 +465,7 @@ def _conv_backward_kernel(
 
     Each ``NEEDS_*`` flag is constexpr, so an unrequested output costs nothing.
     A shared intermediate is computed when any output that reads it is requested. See
-    ``docs/kernels.md``.
+    ``design/kernels.md``.
     """
     pid_m = tl.program_id(0)
     pid_g = tl.program_id(1)
@@ -683,7 +683,7 @@ def backward_launch(  # noqa: PLR0913
     """Compute the gradients autograd asked for; the others are ``None`` and free.
 
     Accumulators are float32 for every operand dtype; see
-    ``docs/precision.md``.
+    ``design/precision.md``.
 
     Parameters
     ----------

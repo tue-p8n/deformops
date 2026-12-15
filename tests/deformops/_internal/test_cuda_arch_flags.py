@@ -2,7 +2,7 @@
 
 Without flags, ``cpp_extension.load()`` raises an unguarded ``IndexError`` when no
 device is visible and ``TORCH_CUDA_ARCH_LIST`` is unset; see
-``docs/kernel-loading.md``.
+``design/kernel-loading.md``.
 """
 
 import hashlib

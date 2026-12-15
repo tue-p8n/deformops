@@ -12,7 +12,7 @@ Before SM 9.0 there is no native bfloat16 atomic add,
 and the emulating compare-and-swap loop biases the result under contention.
 So below SM 9.0, half-precision training of multi-scale and single-scale attention
 uses the Triton float32 accumulator (`fp32acc`).
-See [Backend selection](../README.md#backend-selection).
+See [Backend selection](https://tue-p8n.github.io/deformops/guides/backends/selection).
 
 ## Float32 accumulation per operator
 

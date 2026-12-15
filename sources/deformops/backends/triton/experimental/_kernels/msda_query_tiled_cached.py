@@ -2,7 +2,7 @@
 r"""Query-tiled sampling kernels that cache their online-softmax statistics.
 
 The forward also writes the running max and sum-of-exp, so the softmax backward
-rebuilds the weights as ``exp(a - m) / z``. See ``docs/kernels.md``.
+rebuilds the weights as ``exp(a - m) / z``. See ``design/kernels.md``.
 """
 
 from __future__ import annotations

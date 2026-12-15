@@ -1,6 +1,6 @@
 r"""Deformable attention: output-pixel-tiled, input gradient in float32.
 
-Avoids the 16-bit atomic add below SM 9.0; see ``docs/precision.md``. Registry
+Avoids the 16-bit atomic add below SM 9.0; see ``design/precision.md``. Registry
 backend name: ``triton_query_tiled_fp32acc``.
 """
 

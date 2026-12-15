@@ -1,7 +1,7 @@
 r"""Loading a CUDA multi-scale kernel library before the first call.
 
 ``load`` and ``forward`` share one memoized bind, so loading early never loads twice.
-See ``docs/kernel-loading.md``.
+See ``design/kernel-loading.md``.
 """
 
 from __future__ import annotations

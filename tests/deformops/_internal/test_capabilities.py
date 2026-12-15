@@ -116,13 +116,18 @@ def test_no_prebuilt_download_is_attempted_without_a_cuda_torch(monkeypatch):
         build._download_prebuilt("msda_fp32acc")
 
 
-def test_readme_documents_every_declared_extra():
+def test_installation_page_documents_every_declared_extra():
     import pathlib
 
     metadata = importlib.metadata.metadata("deformops")
     extras = set(metadata.get_all("Provides-Extra") or [])
-    readme = (pathlib.Path(__file__).parents[3] / "README.md").read_text(
-        encoding="utf-8"
+    docs = pathlib.Path(__file__).parents[3] / "docs"
+    if not docs.is_dir():
+        pytest.skip("running outside a source checkout; docs/ is not shipped")
+    page = docs / "1.get-started" / "1.installation.md"
+    assert page.is_file(), f"the installation page moved; update this test: {page}"
+    text = page.read_text(encoding="utf-8")
+    undocumented = sorted(e for e in extras if f"deformops[{e}]" not in text)
+    assert not undocumented, (
+        f"extras missing from the installation page: {undocumented}"
     )
-    undocumented = sorted(e for e in extras if f"deformops[{e}]" not in readme)
-    assert not undocumented, f"extras missing from README: {undocumented}"

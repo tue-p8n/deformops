@@ -43,7 +43,7 @@ class MSDAContext:
 
     ``num_queries`` is excluded from equality, so varying resolutions do not
     grow the memo; a symbolic query count is recorded as ``0``. See
-    ``docs/dispatch.md``.
+    ``design/dispatch.md``.
     """
 
     device: torch.device
@@ -199,7 +199,7 @@ def select_backend(
 
     CPU tensors and float64 run eager. CUDA tensors try Triton then CUDA, never
     eager; half-precision training before SM 9.0 uses the float32 accumulator.
-    See ``docs/dispatch.md`` and ``docs/precision.md``.
+    See ``design/dispatch.md`` and ``design/precision.md``.
     """
     if context.device.type != "cuda" or context.dtype == torch.float64:
         return [Backend.EAGER]
@@ -351,7 +351,7 @@ def _msda_call(  # noqa: PLR0913
     Backend-specific keywords (Triton ``fp32acc``; CUDA ``num_points``,
     ``channels_per_thread``, ``threads_per_block``) are ignored by other
     backends. Passing one with ``backend=None`` negotiates in Python, so
-    tracing records the backend's operator; see ``docs/dispatch.md``.
+    tracing records the backend's operator; see ``design/dispatch.md``.
     """
     raise NotImplementedError
 

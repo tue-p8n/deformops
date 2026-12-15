@@ -34,7 +34,7 @@ def resolve_method(method: str | Method | None, *, softmax: bool = False) -> Met
 
     An explicit ``method`` wins; otherwise ``softmax`` chooses. Every adapter routes
     through here, so the default, :attr:`Method.LINEAR`, lives in one place; see
-    ``docs/conventions.md``.
+    ``design/conventions.md``.
 
     Parameters
     ----------

@@ -1,7 +1,7 @@
 r"""MSDA with Hilbert query ordering.
 
 Host-side Hilbert-curve reordering around the production kernel; see
-``docs/kernels.md``.
+``design/kernels.md``.
 """
 
 from .._msda_bridge import reference

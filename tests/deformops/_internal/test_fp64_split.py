@@ -2,7 +2,7 @@
 
 ``DEFORMOPS_NO_FP64`` removes the ``Double`` branch, so the JIT build, which never
 passes it, keeps float64. Each flag list is checked on its own; see
-``docs/kernel-loading.md``.
+``design/kernel-loading.md``.
 """
 
 import pathlib

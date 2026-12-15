@@ -22,7 +22,7 @@ EXTENSION_CONFIGS = configs_mod.EXTENSION_CONFIGS
 EXTENSIONS_ENV_VAR = configs_mod.EXTENSIONS_ENV_VAR
 
 # PKG-INFO marks an unpacked sdist, which compiles the non-experimental kernels
-# by default; a checkout compiles nothing. See docs/kernel-loading.md.
+# by default; a checkout compiles nothing. See design/kernel-loading.md.
 SELECTED_EXTENSIONS = configs_mod.select_extensions(
     os.getenv(EXTENSIONS_ENV_VAR),
     source_distribution=(project_root / "PKG-INFO").is_file(),
@@ -186,7 +186,7 @@ def get_extensions() -> list:  # type: ignore[type-arg]
 
         sources = [cpp_source]
         # Ahead-of-time builds drop float64, which only gradient checks use; the
-        # JIT path keeps it. See docs/kernel-loading.md.
+        # JIT path keeps it. See design/kernel-loading.md.
         cflags = [OPT_LEVEL, "-DDEFORMOPS_NO_FP64"] + list(config["cflags"])
         cflags_cuda = [OPT_LEVEL, "-DDEFORMOPS_NO_FP64"] + list(config["cflags_cuda"])
 

@@ -1,6 +1,6 @@
 // Backward pass of the split-layout MSDA kernel. Its traits choose the value
 // gradient precision, the softmax reduction and the atomic width; see
-// docs/kernels.md.
+// design/kernels.md.
 #pragma once
 
 #include "msda_args.cuh"

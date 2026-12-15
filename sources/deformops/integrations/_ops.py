@@ -52,7 +52,7 @@ def run_msda(
         ``(B, Q, G, L * K)`` (or ``(B, Q, G, L, K)``).
     chunk_step
         CUDA chunk size, passed only to a pinned backend; see
-        ``docs/conventions.md``.
+        ``design/conventions.md``.
     backend
         A :class:`~deformops.registry.Backend` member, a backend object, or
         ``None`` to select one.
