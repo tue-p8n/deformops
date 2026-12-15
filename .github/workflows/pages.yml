@@ -53,6 +53,21 @@ jobs:
         cuda: [cu126, cu128, cu129, cu130, cu132, cu134]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # The wheels attach to this release and the index links to it, so a missing
+      # release fails the run before the hour-long builds, not after them.
+      - name: Check the release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(cat VERSION)"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error::No release $tag. Create it before building the index; the wheel index links to its assets."
+            exit 1
+          fi
 
       - name: Free runner disk space
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
@@ -170,7 +185,12 @@ jobs:
       INDEX_BUILT: ${{ needs.build-ops.result == 'success' }}
 
     steps:
+      # The job token can write to the repository, so neither checkout keeps it
+      # in the Git configuration where the package installers and the docs
+      # build could read it. The release upload receives it explicitly.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Check out the design
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -179,6 +199,7 @@ jobs:
           ref: design-v1.1.1
           path: .brand
           sparse-checkout: brand
+          persist-credentials: false
 
       # Start from the published operator libraries so a docs-only deploy
       # keeps them.
@@ -217,7 +238,18 @@ jobs:
             echo "::error::No release $tag. Create it before building the index; the wheel index links to its assets."
             exit 1
           fi
-          gh release upload "$tag" wheel-staging/*/*.whl --clobber
+          # Published wheels are immutable: the index holds their checksums, and
+          # replacing the bytes breaks every install until the next deployment.
+          # A changed wheel needs a new version.
+          existing="$(gh release view "$tag" --json assets --jq '.assets[].name')"
+          for wheel in wheel-staging/*/*.whl; do
+            name="$(basename "$wheel")"
+            if grep -Fxq "$name" <<<"$existing"; then
+              echo "::notice::$name is already attached to $tag; keeping the published file."
+              continue
+            fi
+            gh release upload "$tag" "$wheel"
+          done
 
       - name: Write the wheel index configuration
         env:

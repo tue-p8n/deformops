@@ -34,7 +34,9 @@ def _get(url: str) -> tuple[bytes, dict[str, str]]:
     if token and url.startswith("https://api.github.com/"):
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310
-        return response.read(), dict(response.headers)
+        # HTTP header names are case-insensitive; look them up in lower case.
+        headers = {name.lower(): value for name, value in response.headers.items()}
+        return response.read(), headers
 
 
 def _releases(repo: str) -> list[dict]:
@@ -43,7 +45,7 @@ def _releases(repo: str) -> list[dict]:
     while url:
         body, headers = _get(url)
         releases.extend(json.loads(body))
-        match = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("Link", ""))
+        match = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("link", ""))
         url = match.group(1) if match else None
     return releases
 

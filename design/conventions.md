@@ -172,7 +172,7 @@ would classify inference as training, even with `requires_grad=True` inputs.
 - Value checks read `spatial_shapes` and `level_start_index` back to the host,
   which synchronizes and breaks graph capture.
   They run only when `DEFORMOPS_VALIDATE` is set,
-  once when connecting a new caller, not in training.
+  on every call that is not traced, training steps included.
   They skip traced calls and fake tensors, including wrapped ones.
 
 ### Operator-specific checks
@@ -183,10 +183,10 @@ would classify inference as training, even with `requires_grad=True` inputs.
   Convolution checks both input and output extents,
   since either can be larger depending on channels and groups.
 - For single-scale sampling and convolution,
-  the reference derives the output grid from the input extents
-  and the device kernel reads it from `offset_mask` or `offset`.
-  A disagreeing operand raises in one
-  and returns a differently shaped tensor from the other, without an error.
+  the registry checks the output grid of `offset_mask` or `offset`
+  against the grid that the input and the geometry imply,
+  before dispatching to any backend,
+  so a disagreeing operand raises `ValueError` for every backend.
 - `conv_output_size` is the single definition of the convolution output size,
   shared by the reference, the device kernel and validation.
 - Convolution requires `out_channels` divisible by `groups`.

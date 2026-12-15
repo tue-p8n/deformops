@@ -121,14 +121,11 @@ def test_installation_page_documents_every_declared_extra():
 
     metadata = importlib.metadata.metadata("deformops")
     extras = set(metadata.get_all("Provides-Extra") or [])
-    page = (
-        pathlib.Path(__file__).parents[3]
-        / "docs"
-        / "1.get-started"
-        / "1.installation.md"
-    )
-    if not page.is_file():
+    docs = pathlib.Path(__file__).parents[3] / "docs"
+    if not docs.is_dir():
         pytest.skip("running outside a source checkout; docs/ is not shipped")
+    page = docs / "1.get-started" / "1.installation.md"
+    assert page.is_file(), f"the installation page moved; update this test: {page}"
     text = page.read_text(encoding="utf-8")
     undocumented = sorted(e for e in extras if f"deformops[{e}]" not in text)
     assert not undocumented, (
