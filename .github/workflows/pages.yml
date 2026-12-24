@@ -25,6 +25,7 @@ on:
       - docs/**
       - assets/**
       - docyard.toml
+      - docyard.lock
       - sources/**
       - .github/workflows/pages.yml
       - .github/scripts/*.py
@@ -207,7 +208,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: tue-p8n/tue-p8n.github.io
-          ref: design-v1.1.1
+          ref: design-v1.2.0
           path: .brand
           sparse-checkout: brand
           persist-credentials: false
@@ -288,7 +289,7 @@ jobs:
           NUXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
           GITHUB_SHA: ${{ github.sha }}
           NODE_OPTIONS: --max-old-space-size=4096
-        run: bunx docyard@1.0.4 build
+        run: bunx "docyard@$(jq -r .docyard docyard.lock)" build
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
