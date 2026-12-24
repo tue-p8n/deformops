@@ -204,15 +204,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out the design
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: tue-p8n/tue-p8n.github.io
-          ref: design-v1.2.0
-          path: .brand
-          sparse-checkout: brand
-          persist-credentials: false
-
       # Start from the published operator libraries so a docs-only deploy
       # keeps them.
       - name: Carry over the live operator libraries

@@ -43,7 +43,6 @@ compile_flags.txt
 .vscode/
 
 # Docs site
-/.brand
 /dist/
 /.docyard/
 /assets/ops/

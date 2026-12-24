@@ -6,8 +6,11 @@ repo = "https://github.com/tue-p8n/deformops"
 content = "docs"
 assets = "assets"
 output = "dist"
-design = ".brand/brand/DESIGN.md"
 favicon = "/favicon.svg"
+
+# The design and the bar come from tue-p8n.github.io.
+[family]
+root = "git+https://github.com/tue-p8n/tue-p8n.github.io"
 
 [[footer.columns]]
 title = "Documentation"
