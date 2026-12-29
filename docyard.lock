@@ -1,10 +1,10 @@
 {
-  "docyard": "1.1.1",
+  "docyard": "1.1.5",
   "docyardFollows": "family",
   "lockVersion": 1,
   "sources": {
     "family": {
-      "commit": "a33b3ada6cedb5a7210f0ddeb6efb57efbc53672",
+      "commit": "4e4d2c473640e3224228cb8bcb4ff7f9d8403971",
       "ref": "refs/heads/main",
       "src": "git+https://github.com/tue-p8n/tue-p8n.github.io",
       "url": "https://github.com/tue-p8n/tue-p8n.github.io"
